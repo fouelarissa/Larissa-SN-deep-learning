@@ -28,6 +28,9 @@ import pandas as pd
 import streamlit as st
 from PIL import Image
 
+# Doit être le premier appel Streamlit du script.
+st.set_page_config(page_title="Lire un paysage, lire un cours de Bourse", layout="wide")
+
 ICI = os.path.dirname(os.path.abspath(__file__))
 DOSSIER_CNN = os.path.join(ICI, "CNN EuroSAT")
 DOSSIER_LSTM = os.path.join(ICI, "cout d'action de Boeing LSTM")
@@ -133,7 +136,8 @@ def en_carre(image_pil, taille):
     hauteur, largeur = im.shape[:2]
     echelle = min(taille / largeur, taille / hauteur)
     nl, nh = max(1, round(largeur * echelle)), max(1, round(hauteur * echelle))
-    image = Image.fromarray(im).resize((nl, nh), Image.BILINEAR)
+    resampling = getattr(Image, "Resampling", Image)
+    image = Image.fromarray(im).resize((nl, nh), resampling.BILINEAR)
     im = np.asarray(image)
     haut, gauche = (taille - nh) // 2, (taille - nl) // 2
     im = np.pad(
@@ -1139,5 +1143,4 @@ def afficher_page():
 
 
 if __name__ == "__main__":
-    st.set_page_config(page_title="Lire un paysage, lire un cours de Bourse", layout="wide")
     afficher_page()

@@ -1,15 +1,30 @@
 # Dépendances de l'application Streamlit, à la racine du dépôt.
 # PyTorch vient de l'index CPU : Streamlit Cloud n'a pas de carte graphique
 # et les roues CUDA pèsent plusieurs gigaoctets pour rien.
+#
+# Versions compatibles Python 3.11 à 3.14 (Streamlit Cloud déploie par
+# défaut sur Python 3.14, et ni .python-version ni runtime.txt ne sont
+# lus par la plateforme : seul le réglage « Advanced settings » compte).
+# Chaque version épinglée doit donc avoir une roue binaire pour cp314 :
+#   - pandas 2.3.3 : première série 2.x avec roues cp314 (2.2.3 n'en a
+#     pas et pip retombait sur une compilation depuis les sources) ;
+#   - Pillow 11.3.0 : première version avec roues cp314 (11.0.0 n'en a pas) ;
+#   - opencv-python-headless 4.13.0.92 : le numéro complet existe sur
+#     PyPI, contrairement à « 5.1.0 » qui n'a jamais été publié
+#     (les versions OpenCV portent un quatrième chiffre, ex. 5.1.0.95).
+# yfinance est volontairement absent : l'application ne lit que le CSV
+# déjà sauvegardé, et boeing_lstm.data ne l'importe que pour télécharger
+# de nouvelles données. En plus d'être inutile ici, il entrait en conflit
+# avec l'index PyTorch CPU sous uv (requests>=2.31 contre requests 2.28.1,
+# seule version de cet index miroir) et faisait échouer la résolution uv.
 --extra-index-url https://download.pytorch.org/whl/cpu
 
 streamlit==1.68.0
 torch==2.15.0+cpu
 torchvision==0.29.2+cpu
 numpy==2.4.6
-pandas==2.2.3
+pandas==2.3.3
 matplotlib==3.11.2
-Pillow==11.0.0
+Pillow==11.3.0
 safetensors==0.8.0
-opencv-python-headless==5.1.0
-yfinance==1.8.0
+opencv-python-headless==4.13.0.92

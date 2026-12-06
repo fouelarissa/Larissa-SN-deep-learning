@@ -6,7 +6,11 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-import yfinance as yf
+
+# yfinance n'est importé qu'au moment du téléchargement (voir download_ohlcv).
+# L'importer ici rendrait la lecture d'un CSV local impossible sans yfinance,
+# alors que l'application Streamlit ne sert que le CSV déjà sauvegardé.
+yf = None
 
 
 OHLCV_COLUMNS = ["Open", "High", "Low", "Close", "Adj Close", "Volume"]
@@ -53,6 +57,16 @@ def download_ohlcv(
 ) -> pd.DataFrame:
     """Télécharge l'historique journalier. `auto_adjust=False` conserve
     à la fois le Close coté et l'Adj Close corrigé des dividendes."""
+    global yf
+    if yf is None:
+        try:
+            import yfinance as yf_module
+        except ImportError as erreur:
+            raise ImportError(
+                "yfinance est requis pour télécharger les données Yahoo Finance "
+                "(pip install yfinance). La lecture d'un CSV local n'en a pas besoin."
+            ) from erreur
+        yf = yf_module
     raw = yf.download(
         ticker,
         start=start_date,
