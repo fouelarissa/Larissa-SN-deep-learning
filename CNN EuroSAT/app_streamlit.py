@@ -86,7 +86,7 @@ def en_carre(image_pil, taille):
     hauteur, largeur = im.shape[:2]
     echelle = min(taille / largeur, taille / hauteur)
     nl, nh = max(1, round(largeur * echelle)), max(1, round(hauteur * echelle))
-    image = Image.fromarray(im).resize((nl, nh), Image.BILINEAR)
+    image = Image.fromarray(im).resize((nl, nh), getattr(Image, "Resampling", Image).BILINEAR)
     im = np.asarray(image)
     haut, gauche = (taille - nh) // 2, (taille - nl) // 2
     im = np.pad(

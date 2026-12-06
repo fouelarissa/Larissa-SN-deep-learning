@@ -206,7 +206,7 @@ def vers_tenseur(image_pil, taille):
     echelle = min(taille / largeur, taille / hauteur)
     nouvelle_l = max(1, round(largeur * echelle))
     nouvelle_h = max(1, round(hauteur * echelle))
-    image = Image.fromarray(im).resize((nouvelle_l, nouvelle_h), Image.BILINEAR)
+    image = Image.fromarray(im).resize((nouvelle_l, nouvelle_h), getattr(Image, "Resampling", Image).BILINEAR)
     im = np.asarray(image)
     haut = (taille - nouvelle_h) // 2
     gauche = (taille - nouvelle_l) // 2
@@ -276,7 +276,7 @@ def letterbox(image_pil, taille):
     im = np.asarray(image_pil.convert("RGB"))
     echelle = min(taille / largeur, taille / hauteur)
     nl, nh = max(1, round(largeur * echelle)), max(1, round(hauteur * echelle))
-    image = Image.fromarray(im).resize((nl, nh), Image.BILINEAR)
+    image = Image.fromarray(im).resize((nl, nh), getattr(Image, "Resampling", Image).BILINEAR)
     im = np.asarray(image)
     haut, gauche = (taille - nh) // 2, (taille - nl) // 2
     im = np.pad(
