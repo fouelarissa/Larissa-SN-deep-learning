@@ -1,0 +1,31 @@
+# Données d'entraînement Kaggle : elles restent sur la machine, pas sur GitHub.
+/data/
+
+# Téléchargement brut du test externe. Les photos utilisées par l'application
+# sont déjà dans external-test/<classe> et external-test/hors-domaine.
+/CNN EuroSAT/external-test/_source/
+
+# Caches Python et Jupyter.
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+*.tmp.ipynb
+
+# Sorties intermédiaires des notebooks CNN. L'application lit model.safetensors
+# et modele_pytorch.py, pas les exports .pt ni .onnx.
+/CNN EuroSAT/outputs/baseline_pytorch/*.pt
+/CNN EuroSAT/outputs/baseline_pytorch/*.onnx
+/CNN EuroSAT/outputs/transfert_pytorch/*.pt
+/CNN EuroSAT/outputs/transfert_pytorch/*.onnx
+/CNN EuroSAT/outputs/preparation/
+
+# Cache d'entraînement du LSTM. Les checkpoints utiles sont dans models/.
+/cout d'action de Boeing LSTM/outputs/cache/
+
+# Secrets locaux Streamlit.
+.streamlit/secrets.toml
+
+# Divers systèmes.
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,25 @@
+{
+  "source": "Yahoo Finance, via yfinance",
+  "yfinance_version": "1.8.0",
+  "downloaded_at_utc": "2026-12-06",
+  "files": {
+    "BA": {
+      "ticker": "BA",
+      "path": "data\\raw\\BA_daily_yahoo.csv",
+      "rows": 4257,
+      "first_date": "2010-01-04",
+      "last_date": "2026-12-04",
+      "last_close": 169.49000549316406
+    },
+    "SPY": {
+      "ticker": "SPY",
+      "path": "data\\raw\\SPY_daily_yahoo.csv",
+      "rows": 4257,
+      "first_date": "2010-01-04",
+      "last_date": "2026-12-04",
+      "last_close": 728.0800170898438
+    }
+  },
+  "failures": {},
+  "note": "Instantané téléchargé pendant la session de travail. Le script scripts/download_data.py régénère ces fichiers et cette trace."
+}

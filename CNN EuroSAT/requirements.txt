@@ -1,0 +1,15 @@
+torch
+torchvision
+safetensors
+onnx
+onnxruntime
+streamlit
+scikit-learn
+pandas
+numpy
+Pillow
+matplotlib
+opencv-python-headless
+huggingface-hub
+jupyter
+nbformat

@@ -1,0 +1,54 @@
+{
+  "created_at_utc": "2026-12-06T17:09:40.295153+00:00",
+  "ticker": "BA",
+  "lookback_seances": 60,
+  "horizon_seances": 20,
+  "feature_columns": [
+    "ret1",
+    "ret5",
+    "ret20",
+    "vol5",
+    "vol20",
+    "vol60",
+    "range_pct",
+    "close_position",
+    "gap_log",
+    "volume_log_ratio20",
+    "rsi14_centered",
+    "dist_sma20",
+    "dist_sma60"
+  ],
+  "shrinkage_alpha": 1.0,
+  "forecast_origin_date": "2026-12-04",
+  "last_close_usd": 169.49000549316406,
+  "forecast_jour20_usd": 178.55523489977836,
+  "files": {
+    "production": {
+      "path": "models/ba_lstm_20d_production.pt",
+      "bytes": 144501,
+      "sha256": "74161066580c7f33f579d443c7e2f823cce1e0efa9b8ac3f86afc4d450919c4c"
+    },
+    "candidate": {
+      "path": "models/ba_lstm_20d_candidate.pt",
+      "bytes": 144517,
+      "sha256": "53550d7a342fd83638687ab563a293df292cc66c64323f33290905f812dc2488"
+    },
+    "prediction_20_jours": {
+      "path": "outputs/prediction_20_jours.csv",
+      "bytes": 1924,
+      "sha256": "6ee6499e7910ced84eb16274031e64bed682e757177c2aaa8b8fb8d59122a942"
+    }
+  },
+  "candidate_test_metrics": {
+    "rmse_usd": 13.706633672220672,
+    "mae_usd": 11.02396133128531,
+    "mape_pct": 5.587916741741194,
+    "rmse_naif_usd": 13.393065686338392,
+    "gain_rmse_vs_naif_pct": -1.9586032330590015,
+    "direction_accuracy_pct": 53.72859187156365,
+    "rmse_jour1_usd": 4.343967884981917,
+    "rmse_jour20_usd": 19.6694139679143,
+    "gain_jour20_pct": -4.1296003605373555
+  },
+  "note": "Les métriques décrivent le protocole candidat évalué sur test tenu à l'écart ; le modèle de production est réentraîné sur toute la fenêtre avec validation interne."
+}

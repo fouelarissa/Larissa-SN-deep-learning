@@ -1,0 +1,22 @@
+{
+  "jeu": "UC Merced Land Use (Yang et Newsam, 2010)",
+  "source_fichiers": "Depot public des images originales : https://github.com/masakulaYOU/UCMerced_LandUse (dossier Images/)",
+  "correspondance": {
+    "agricultural": "AnnualCrop",
+    "forest": "Forest",
+    "chaparral": "HerbaceousVegetation",
+    "freeway": "Highway"
+  },
+  "images_retenues_par_classe": 40,
+  "images_hors_domaine_par_classe": 6,
+  "classes_hors_domaine": [
+    "beach",
+    "buildings",
+    "harbor",
+    "parkinglot",
+    "river",
+    "runway"
+  ],
+  "signatures_communes_avec_entrainement": 0,
+  "note": "Images aeriennes USGS (0,3 m/pixel), differentes de Sentinel-2 (EuroSAT) : capteur, echelle et pays differents. Je n'ai telecharge que 40 images par classe sur les 100 du jeu d'origine."
+}
